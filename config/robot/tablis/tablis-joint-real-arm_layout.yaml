@@ -1,14 +1,14 @@
 main:
   rarm q:
     legends:
-      - { key: sh_qOut, id: [13],label: sh_shoulder-p }
-      - { key: sh_qOut, id: [14],label: sh_shoulder-r }
-      - { key: sh_qOut, id: [15],label: sh_shoulder-y }
-      - { key: sh_qOut, id: [16],label: sh_elbow-p }
-      - { key: sh_qOut, id: [17],label: sh_wrist-y }
-      - { key: sh_qOut, id: [18],label: sh_wrist-p }
-      - { key: sh_qOut, id: [19],label: sh_wrist-r }
-      - { key: sh_qOut, id: [20],label: sh_ext-p }
+      - { key: hc_qRef, id: [13],label: hc_shoulder-p }
+      - { key: hc_qRef, id: [14],label: hc_shoulder-r }
+      - { key: hc_qRef, id: [15],label: hc_shoulder-y }
+      - { key: hc_qRef, id: [16],label: hc_elbow-p }
+      - { key: hc_qRef, id: [17],label: hc_wrist-y }
+      - { key: hc_qRef, id: [18],label: hc_wrist-p }
+      - { key: hc_qRef, id: [19],label: hc_wrist-r }
+      - { key: hc_qRef, id: [20],label: hc_ext-p }
       - { key: RobotHardware0_q, id: [13],label: rh_shoulder-p }
       - { key: RobotHardware0_q, id: [14],label: rh_shoulder-r }
       - { key: RobotHardware0_q, id: [15],label: rh_shoulder-y }
@@ -81,14 +81,14 @@ main:
 
   rarm tau:
     legends:
-      # - { key: hc_tau, id: [13], label: hc_shoulder-p }
-      # - { key: hc_tau, id: [14], label: hc_shoulder-r }
-      # - { key: hc_tau, id: [15], label: hc_shoulder-y }
-      # - { key: hc_tau, id: [16], label: hc_elbow-p }
-      # - { key: hc_tau, id: [17], label: hc_wrist-y }
-      # - { key: hc_tau, id: [18], label: hc_wrist-p }
-      # - { key: hc_tau, id: [19], label: hc_wrist-r }
-      # - { key: hc_tau, id: [20], label: hc_ext-p }
+      - { key: hc_tau, id: [13], label: hc_shoulder-p }
+      - { key: hc_tau, id: [14], label: hc_shoulder-r }
+      - { key: hc_tau, id: [15], label: hc_shoulder-y }
+      - { key: hc_tau, id: [16], label: hc_elbow-p }
+      - { key: hc_tau, id: [17], label: hc_wrist-y }
+      - { key: hc_tau, id: [18], label: hc_wrist-p }
+      - { key: hc_tau, id: [19], label: hc_wrist-r }
+      - { key: hc_tau, id: [20], label: hc_ext-p }
       - { key: torque, id: [13], label: rh_shoulder-p }
       - { key: torque, id: [14], label: rh_shoulder-r }
       - { key: torque, id: [15], label: rh_shoulder-y }
@@ -221,3 +221,54 @@ main:
   #     - { key: abs_enc_diff, id: [26], label: wrist-y }
   #     - { key: abs_enc_diff, id: [27], label: wrist-r }
   #     - { key: abs_enc_diff, id: [28], label: wrist-p }
+
+
+# additional plots for parallel
+
+  parallel q:
+      legends:
+        - { key: hc_qRef, id: [29],label: hc_parallel_1 }
+        - { key: hc_qRef, id: [30],label: hc_parallel_2 }
+        - { key: hc_qRef, id: [31],label: hc_parallel_3 }
+        - { key: hc_qRef, id: [32],label: hc_parallel_4 }
+        - { key: hc_qRef, id: [33],label: hc_parallel_5 }
+        - { key: hc_qRef, id: [34],label: hc_parallel_6 }
+        - { key: RobotHardware0_q, id: [29],label: rh_parallel_1 }
+        - { key: RobotHardware0_q, id: [30],label: rh_parallel_2 }
+        - { key: RobotHardware0_q, id: [31],label: rh_parallel_3 }
+        - { key: RobotHardware0_q, id: [32],label: rh_parallel_4 }
+        - { key: RobotHardware0_q, id: [33],label: rh_parallel_5 }
+        - { key: RobotHardware0_q, id: [34],label: rh_parallel_6 }
+        - { key: enc_q, id: [29], label: enc_parallel_1 }
+        - { key: enc_q, id: [30], label: enc_parallel_2 }
+        - { key: enc_q, id: [31], label: enc_parallel_3 }
+        - { key: enc_q, id: [32], label: enc_parallel_4 }
+        - { key: enc_q, id: [33], label: enc_parallel_5 }
+        - { key: enc_q, id: [34], label: enc_parallel_6 }
+      newline: false
+
+  parallel vel:
+    legends:
+      - { key: RobotHardware0_dq, id: [29], label: rh_parallel_1 }
+      - { key: RobotHardware0_dq, id: [30], label: rh_parallel_2 }
+      - { key: RobotHardware0_dq, id: [31], label: rh_parallel_3 }
+      - { key: RobotHardware0_dq, id: [32], label: rh_parallel_4 }
+      - { key: RobotHardware0_dq, id: [33], label: rh_parallel_5 }
+      - { key: RobotHardware0_dq, id: [34], label: rh_parallel_6 }
+    newline: false
+
+  parallel tau:
+    legends:
+      - { key: hc_tau, id: [29], label: hc_parallel_1 }
+      - { key: hc_tau, id: [30], label: hc_parallel_2 }
+      - { key: hc_tau, id: [31], label: hc_parallel_3 }
+      - { key: hc_tau, id: [32], label: hc_parallel_4 }
+      - { key: hc_tau, id: [33], label: hc_parallel_5 }
+      - { key: hc_tau, id: [34], label: hc_parallel_6 }
+      - { key: torque, id: [29], label: rh_parallel_1 }
+      - { key: torque, id: [30], label: rh_parallel_2 }
+      - { key: torque, id: [31], label: rh_parallel_3 }
+      - { key: torque, id: [32], label: rh_parallel_4 }
+      - { key: torque, id: [33], label: rh_parallel_5 }
+      - { key: torque, id: [34], label: rh_parallel_6 }
+    newline: false
