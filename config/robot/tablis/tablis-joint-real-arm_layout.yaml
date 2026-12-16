@@ -27,6 +27,20 @@ main:
       - { key: enc_q, id: [20], label: enc_ext-p }
     newline: false
 
+  rarm EE position (x, y, z):
+    legends:
+      - { key: hc_master_rarm_pose_pos, id: [0-2], label: actual }
+      - { key: hc_rarm_ik_target_pose_pos, id: [0-2], label: target }
+    left_label: "[m]"
+    newline: false
+
+  rarm EE orientation (roll, pitch, yaw):
+    legends:
+      - { key: hc_master_rarm_pose_rpy, id: [0-2], label: actual }
+      - { key: hc_rarm_ik_target_pose_rpy, id: [0-2], label: target }
+    left_label: "[deg]"
+    newline: true
+
   larm q:
     legends:
       - { key: sh_qOut, id: [21],label: sh_shoulder-p }

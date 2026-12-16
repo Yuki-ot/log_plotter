@@ -11,6 +11,24 @@ hc_qRef:
   data:
     - { log: hc_qRef, column: [0-34] }
 
+hc_master_rarm_pose_pos:
+  data:
+    - { log: hc_master_rarm_pose, column: [0-2] }
+
+hc_master_rarm_pose_rpy:
+  func: plot_rad2deg
+  data:
+    - { log: hc_master_rarm_pose, column: [3-5] }
+
+hc_rarm_ik_target_pose_pos:
+  data:
+    - { log: hc_rarm_ik_target_pose, column: [0-2] }
+
+hc_rarm_ik_target_pose_rpy:
+  func: plot_rad2deg
+  data:
+    - { log: hc_rarm_ik_target_pose, column: [3-5] }
+
 bc_q:
   func: plot_rad2deg
   data:
