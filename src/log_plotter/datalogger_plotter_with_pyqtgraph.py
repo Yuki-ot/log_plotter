@@ -102,7 +102,6 @@ class LogPlotter(object):
         '''
 
         color_list = pyqtgraph.functions.Colors.keys()
-        times = [data[:, 0] for topic, data in self.dataListDict.items() if data is not None][0] # get default time list from non-None data
         data_dict = {}
         for log in self._topic_list:
             if self.dataListDict[log] is not None: data_dict[log] = self.dataListDict[log][:, 1:]
@@ -126,6 +125,8 @@ class LogPlotter(object):
                         except TypeError: # when legend.group_info['xRange']['min'] is None
                             raise TypeError('[{graph_title}/{label}] please set xRange/min to use xRange/zero option'.format(graph_title=legend.graph_title, label=legend.info['label']))
                     try:
+                        # Each logger port can start recording at a different time.
+                        times = self.dataListDict[logs[0]][:, 0]
                         getattr(plot_method.PlotMethod, func)(cur_item,
                                                               times + x_offset if x_offset else times,
                                                               data_dict, logs, log_cols, cur_col, key, k)

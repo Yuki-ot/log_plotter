@@ -57,6 +57,9 @@ def readOneTopic(args, open_func = lambda fname: open(fname, 'r')):
         print('[readOneTopic] {} may not exist.'.format(os.path.basename(fname)))
         print('[readOneTopic] skip data and return None data')
         return None
+    if not data:
+        print('[readOneTopic] no data in {}; skip this log'.format(fname))
+        return None
     return numpy.array(data)
 
 def readOneTopicZip(args):

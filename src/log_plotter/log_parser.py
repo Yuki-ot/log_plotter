@@ -97,7 +97,10 @@ class LogParser(object):
         for topic, data in zip(topic_list, data_list):
             self.dataListDict[topic] = data
         # set the fastest time as 0
-        min_time = min([data[0][0] for data in self.dataListDict.values() if data is not None])
+        first_times = [data[0][0] for data in self.dataListDict.values() if data is not None]
+        if not first_times:
+            raise ValueError('No data rows found in the logs requested by the layout')
+        min_time = min(first_times)
         for log_name, data in self.dataListDict.items():
             if data is not None: self.dataListDict[log_name][:, 0] = data[:, 0] - min_time
         # convert servoState from int to float
