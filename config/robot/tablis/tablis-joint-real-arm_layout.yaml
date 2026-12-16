@@ -29,14 +29,14 @@ main:
 
   rarm EE position (x, y, z):
     legends:
-      - { key: hc_master_rarm_pose_pos, id: [0-2], label: actual }
+      - { key: hc_rarm_ik_current_pose_pos, id: [0-2], label: actual }
       - { key: hc_rarm_ik_target_pose_pos, id: [0-2], label: target }
     left_label: "[m]"
     newline: false
 
   rarm EE orientation (roll, pitch, yaw):
     legends:
-      - { key: hc_master_rarm_pose_rpy, id: [0-2], label: actual }
+      - { key: hc_rarm_ik_current_pose_rpy, id: [0-2], label: actual }
       - { key: hc_rarm_ik_target_pose_rpy, id: [0-2], label: target }
     left_label: "[deg]"
     newline: true
