@@ -20,6 +20,15 @@ hc_rarm_ik_current_pose_rpy:
   data:
     - { log: hc_rarm_ik_current_pose, column: [3-5] }
 
+hc_rarm_ik_raw_target_pose_pos:
+  data:
+    - { log: hc_rarm_ik_raw_target_pose, column: [0-2] }
+
+hc_rarm_ik_raw_target_pose_rpy:
+  func: plot_rad2deg
+  data:
+    - { log: hc_rarm_ik_raw_target_pose, column: [3-5] }
+
 hc_rarm_ik_target_pose_pos:
   data:
     - { log: hc_rarm_ik_target_pose, column: [0-2] }

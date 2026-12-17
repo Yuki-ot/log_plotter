@@ -4,9 +4,12 @@ main:
       - { key: hc_rarm_ik_current_pose_pos, id: [0], label: actual x }
       - { key: hc_rarm_ik_current_pose_pos, id: [1], label: actual y }
       - { key: hc_rarm_ik_current_pose_pos, id: [2], label: actual z }
-      - { key: hc_rarm_ik_target_pose_pos, id: [0], label: target x }
-      - { key: hc_rarm_ik_target_pose_pos, id: [1], label: target y }
-      - { key: hc_rarm_ik_target_pose_pos, id: [2], label: target z }
+      - { key: hc_rarm_ik_raw_target_pose_pos, id: [0], label: raw target (LPF, pre-P) x }
+      - { key: hc_rarm_ik_raw_target_pose_pos, id: [1], label: raw target (LPF, pre-P) y }
+      - { key: hc_rarm_ik_raw_target_pose_pos, id: [2], label: raw target (LPF, pre-P) z }
+      - { key: hc_rarm_ik_target_pose_pos, id: [0], label: target (post-P) x }
+      - { key: hc_rarm_ik_target_pose_pos, id: [1], label: target (post-P) y }
+      - { key: hc_rarm_ik_target_pose_pos, id: [2], label: target (post-P) z }
     left_label: "[m]"
     newline: false
 
@@ -15,9 +18,12 @@ main:
       - { key: hc_rarm_ik_current_pose_rpy, id: [0], label: actual roll }
       - { key: hc_rarm_ik_current_pose_rpy, id: [1], label: actual pitch }
       - { key: hc_rarm_ik_current_pose_rpy, id: [2], label: actual yaw }
-      - { key: hc_rarm_ik_target_pose_rpy, id: [0], label: target roll }
-      - { key: hc_rarm_ik_target_pose_rpy, id: [1], label: target pitch }
-      - { key: hc_rarm_ik_target_pose_rpy, id: [2], label: target yaw }
+      - { key: hc_rarm_ik_raw_target_pose_rpy, id: [0], label: raw target (LPF, pre-P) roll }
+      - { key: hc_rarm_ik_raw_target_pose_rpy, id: [1], label: raw target (LPF, pre-P) pitch }
+      - { key: hc_rarm_ik_raw_target_pose_rpy, id: [2], label: raw target (LPF, pre-P) yaw }
+      - { key: hc_rarm_ik_target_pose_rpy, id: [0], label: target (post-P) roll }
+      - { key: hc_rarm_ik_target_pose_rpy, id: [1], label: target (post-P) pitch }
+      - { key: hc_rarm_ik_target_pose_rpy, id: [2], label: target (post-P) yaw }
     left_label: "[deg]"
     newline: true
 
@@ -83,14 +89,6 @@ main:
       - { key: RobotHardware0_q, id: [18],label: rh_wrist-p }
       - { key: RobotHardware0_q, id: [19],label: rh_wrist-r }
       - { key: RobotHardware0_q, id: [20],label: rh_ext-p }
-      - { key: enc_q, id: [13], label: enc_shoulder-p }
-      - { key: enc_q, id: [14], label: enc_shoulder-r }
-      - { key: enc_q, id: [15], label: enc_shoulder-y }
-      - { key: enc_q, id: [16], label: enc_elbow-p }
-      - { key: enc_q, id: [17], label: enc_wrist-y }
-      - { key: enc_q, id: [18], label: enc_wrist-p }
-      - { key: enc_q, id: [19], label: enc_wrist-r }
-      - { key: enc_q, id: [20], label: enc_ext-p }
     newline: false
  
   rarm vel:
@@ -183,12 +181,6 @@ main:
         - { key: RobotHardware0_q, id: [32],label: rh_parallel_4 }
         - { key: RobotHardware0_q, id: [33],label: rh_parallel_5 }
         - { key: RobotHardware0_q, id: [34],label: rh_parallel_6 }
-        - { key: enc_q, id: [29], label: enc_parallel_1 }
-        - { key: enc_q, id: [30], label: enc_parallel_2 }
-        - { key: enc_q, id: [31], label: enc_parallel_3 }
-        - { key: enc_q, id: [32], label: enc_parallel_4 }
-        - { key: enc_q, id: [33], label: enc_parallel_5 }
-        - { key: enc_q, id: [34], label: enc_parallel_6 }
       newline: false
 
   parallel vel:
