@@ -1,16 +1,68 @@
 main:
   rarm EE position (x, y, z):
     legends:
-      - { key: hc_rarm_ik_current_pose_pos, id: [0-2], label: actual }
-      - { key: hc_rarm_ik_target_pose_pos, id: [0-2], label: target }
+      - { key: hc_rarm_ik_current_pose_pos, id: [0], label: actual x }
+      - { key: hc_rarm_ik_current_pose_pos, id: [1], label: actual y }
+      - { key: hc_rarm_ik_current_pose_pos, id: [2], label: actual z }
+      - { key: hc_rarm_ik_target_pose_pos, id: [0], label: target x }
+      - { key: hc_rarm_ik_target_pose_pos, id: [1], label: target y }
+      - { key: hc_rarm_ik_target_pose_pos, id: [2], label: target z }
     left_label: "[m]"
     newline: false
 
   rarm EE orientation (roll, pitch, yaw):
     legends:
-      - { key: hc_rarm_ik_current_pose_rpy, id: [0-2], label: actual }
-      - { key: hc_rarm_ik_target_pose_rpy, id: [0-2], label: target }
+      - { key: hc_rarm_ik_current_pose_rpy, id: [0], label: actual roll }
+      - { key: hc_rarm_ik_current_pose_rpy, id: [1], label: actual pitch }
+      - { key: hc_rarm_ik_current_pose_rpy, id: [2], label: actual yaw }
+      - { key: hc_rarm_ik_target_pose_rpy, id: [0], label: target roll }
+      - { key: hc_rarm_ik_target_pose_rpy, id: [1], label: target pitch }
+      - { key: hc_rarm_ik_target_pose_rpy, id: [2], label: target yaw }
     left_label: "[deg]"
+    newline: true
+
+  parallel tip displacement (x, y, z):
+    legends:
+      - { key: hc_parallel_tip_displacement_pre_lpf_pos, id: [0], label: pre x }
+      - { key: hc_parallel_tip_displacement_pre_lpf_pos, id: [1], label: pre y }
+      - { key: hc_parallel_tip_displacement_pre_lpf_pos, id: [2], label: pre z }
+      - { key: hc_parallel_tip_displacement_post_lpf_pos, id: [0], label: post x }
+      - { key: hc_parallel_tip_displacement_post_lpf_pos, id: [1], label: post y }
+      - { key: hc_parallel_tip_displacement_post_lpf_pos, id: [2], label: post z }
+    left_label: "[m]"
+    newline: false
+
+  parallel tip rotation vector (r, p, y):
+    legends:
+      - { key: hc_parallel_tip_displacement_pre_lpf_rotvec, id: [0], label: pre r(x) }
+      - { key: hc_parallel_tip_displacement_pre_lpf_rotvec, id: [1], label: pre p(y) }
+      - { key: hc_parallel_tip_displacement_pre_lpf_rotvec, id: [2], label: pre y(z) }
+      - { key: hc_parallel_tip_displacement_post_lpf_rotvec, id: [0], label: post r(x) }
+      - { key: hc_parallel_tip_displacement_post_lpf_rotvec, id: [1], label: post p(y) }
+      - { key: hc_parallel_tip_displacement_post_lpf_rotvec, id: [2], label: post y(z) }
+    left_label: "[deg]"
+    newline: true
+
+  force sensor force (Fx, Fy, Fz):
+    legends:
+      - { key: rmfo_master_sensor_wrench, id: [0], label: parallel Fx }
+      - { key: rmfo_master_sensor_wrench, id: [1], label: parallel Fy }
+      - { key: rmfo_master_sensor_wrench, id: [2], label: parallel Fz }
+      - { key: rmfo_slave_sensor_wrench, id: [0], label: jaxon Fx }
+      - { key: rmfo_slave_sensor_wrench, id: [1], label: jaxon Fy }
+      - { key: rmfo_slave_sensor_wrench, id: [2], label: jaxon Fz }
+    left_label: "[N]"
+    newline: false
+
+  force sensor moment (Mx, My, Mz):
+    legends:
+      - { key: rmfo_master_sensor_wrench, id: [3], label: parallel Mx }
+      - { key: rmfo_master_sensor_wrench, id: [4], label: parallel My }
+      - { key: rmfo_master_sensor_wrench, id: [5], label: parallel Mz }
+      - { key: rmfo_slave_sensor_wrench, id: [3], label: jaxon Mx }
+      - { key: rmfo_slave_sensor_wrench, id: [4], label: jaxon My }
+      - { key: rmfo_slave_sensor_wrench, id: [5], label: jaxon Mz }
+    left_label: "[Nm]"
     newline: true
 
   rarm q:
@@ -74,25 +126,25 @@ main:
     newline: false
 
 
-  arm ServoState:
-    legends:
-      - { key: ServoState, id: [13], label: r-shoulder-p }
-      - { key: ServoState, id: [14], label: r-shoulder-r }
-      - { key: ServoState, id: [15], label: r-shoulder-y }
-      - { key: ServoState, id: [16], label: r-elbow-p }
-      - { key: ServoState, id: [17], label: r-wrist-y }
-      - { key: ServoState, id: [18], label: r-wrist-p }
-      - { key: ServoState, id: [19], label: r-wrist-r }
-      - { key: ServoState, id: [20], label: r-ext-p }
-      - { key: ServoState, id: [21], label: l-shoulder-p }
-      - { key: ServoState, id: [22], label: l-shoulder-r }
-      - { key: ServoState, id: [23], label: l-shoulder-y }
-      - { key: ServoState, id: [24], label: l-elbow-p }
-      - { key: ServoState, id: [25], label: l-wrist-y }
-      - { key: ServoState, id: [26], label: l-wrist-p }
-      - { key: ServoState, id: [27], label: l-wrist-r }
-      - { key: ServoState, id: [28], label: l-ext-p }
-    newline: false
+  # arm ServoState:
+  #   legends:
+  #     - { key: ServoState, id: [13], label: r-shoulder-p }
+  #     - { key: ServoState, id: [14], label: r-shoulder-r }
+  #     - { key: ServoState, id: [15], label: r-shoulder-y }
+  #     - { key: ServoState, id: [16], label: r-elbow-p }
+  #     - { key: ServoState, id: [17], label: r-wrist-y }
+  #     - { key: ServoState, id: [18], label: r-wrist-p }
+  #     - { key: ServoState, id: [19], label: r-wrist-r }
+  #     - { key: ServoState, id: [20], label: r-ext-p }
+  #     - { key: ServoState, id: [21], label: l-shoulder-p }
+  #     - { key: ServoState, id: [22], label: l-shoulder-r }
+  #     - { key: ServoState, id: [23], label: l-shoulder-y }
+  #     - { key: ServoState, id: [24], label: l-elbow-p }
+  #     - { key: ServoState, id: [25], label: l-wrist-y }
+  #     - { key: ServoState, id: [26], label: l-wrist-p }
+  #     - { key: ServoState, id: [27], label: l-wrist-r }
+  #     - { key: ServoState, id: [28], label: l-ext-p }
+  #   newline: false
 
   arm 80V:
     legends:

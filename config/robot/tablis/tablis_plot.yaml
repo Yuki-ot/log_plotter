@@ -29,6 +29,32 @@ hc_rarm_ik_target_pose_rpy:
   data:
     - { log: hc_rarm_ik_target_pose, column: [3-5] }
 
+hc_parallel_tip_displacement_pre_lpf_pos:
+  data:
+    - { log: hc_parallel_tip_displacement_pre_lpf, column: [0-2] }
+
+hc_parallel_tip_displacement_post_lpf_pos:
+  data:
+    - { log: hc_parallel_tip_displacement_post_lpf, column: [0-2] }
+
+hc_parallel_tip_displacement_pre_lpf_rotvec:
+  func: plot_rad2deg
+  data:
+    - { log: hc_parallel_tip_displacement_pre_lpf, column: [3-5] }
+
+hc_parallel_tip_displacement_post_lpf_rotvec:
+  func: plot_rad2deg
+  data:
+    - { log: hc_parallel_tip_displacement_post_lpf, column: [3-5] }
+
+rmfo_master_sensor_wrench:
+  data:
+    - { log: rmfo_master_sensor_wrench, column: [0-5] }
+
+rmfo_slave_sensor_wrench:
+  data:
+    - { log: rmfo_slave_sensor_wrench, column: [0-5] }
+
 bc_q:
   func: plot_rad2deg
   data:
