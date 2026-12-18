@@ -7,9 +7,9 @@ main:
       - { key: hc_rarm_ik_raw_target_pose_pos, id: [0], label: raw target x, color_index: 0, line_style: dash }
       - { key: hc_rarm_ik_raw_target_pose_pos, id: [1], label: raw target y, color_index: 1, line_style: dash }
       - { key: hc_rarm_ik_raw_target_pose_pos, id: [2], label: raw target z, color_index: 2, line_style: dash }
-      - { key: hc_rarm_ik_target_pose_pos, id: [0], label: target (post-P) x, color_index: 0, line_style: dot }
-      - { key: hc_rarm_ik_target_pose_pos, id: [1], label: target (post-P) y, color_index: 1, line_style: dot }
-      - { key: hc_rarm_ik_target_pose_pos, id: [2], label: target (post-P) z, color_index: 2, line_style: dot }
+      - { key: hc_rarm_ik_target_pose_pos, id: [0], label: target x, color_index: 0, line_style: dot }
+      - { key: hc_rarm_ik_target_pose_pos, id: [1], label: target y, color_index: 1, line_style: dot }
+      - { key: hc_rarm_ik_target_pose_pos, id: [2], label: target z, color_index: 2, line_style: dot }
     left_label: "[m]"
     newline: false
 
@@ -18,12 +18,12 @@ main:
       - { key: hc_rarm_ik_current_pose_rpy, id: [0], label: actual roll, color_index: 0, line_style: solid }
       - { key: hc_rarm_ik_current_pose_rpy, id: [1], label: actual pitch, color_index: 1, line_style: solid }
       - { key: hc_rarm_ik_current_pose_rpy, id: [2], label: actual yaw, color_index: 2, line_style: solid }
-      - { key: hc_rarm_ik_raw_target_pose_rpy, id: [0], label: raw target (LPF, pre-P) roll, color_index: 0, line_style: dash }
-      - { key: hc_rarm_ik_raw_target_pose_rpy, id: [1], label: raw target (LPF, pre-P) pitch, color_index: 1, line_style: dash }
-      - { key: hc_rarm_ik_raw_target_pose_rpy, id: [2], label: raw target (LPF, pre-P) yaw, color_index: 2, line_style: dash }
-      - { key: hc_rarm_ik_target_pose_rpy, id: [0], label: target (post-P) roll, color_index: 0, line_style: dot }
-      - { key: hc_rarm_ik_target_pose_rpy, id: [1], label: target (post-P) pitch, color_index: 1, line_style: dot }
-      - { key: hc_rarm_ik_target_pose_rpy, id: [2], label: target (post-P) yaw, color_index: 2, line_style: dot }
+      - { key: hc_rarm_ik_raw_target_pose_rpy, id: [0], label: raw target roll, color_index: 0, line_style: dash }
+      - { key: hc_rarm_ik_raw_target_pose_rpy, id: [1], label: raw target pitch, color_index: 1, line_style: dash }
+      - { key: hc_rarm_ik_raw_target_pose_rpy, id: [2], label: raw target yaw, color_index: 2, line_style: dash }
+      - { key: hc_rarm_ik_target_pose_rpy, id: [0], label: target roll, color_index: 0, line_style: dot }
+      - { key: hc_rarm_ik_target_pose_rpy, id: [1], label: target pitch, color_index: 1, line_style: dot }
+      - { key: hc_rarm_ik_target_pose_rpy, id: [2], label: target yaw, color_index: 2, line_style: dot }
     left_label: "[deg]"
     newline: true
 
@@ -49,36 +49,36 @@ main:
     left_label: "[deg]"
     newline: true
 
-  force sensor force (Fx, Fy, Fz):
+  # force sensor force (Fx, Fy, Fz):
+  #   legends:
+  #     - { key: rmfo_master_sensor_wrench, id: [0], label: parallel Fx }
+  #     - { key: rmfo_master_sensor_wrench, id: [1], label: parallel Fy }
+  #     - { key: rmfo_master_sensor_wrench, id: [2], label: parallel Fz }
+  #     - { key: rmfo_slave_sensor_wrench, id: [0], label: jaxon Fx }
+  #     - { key: rmfo_slave_sensor_wrench, id: [1], label: jaxon Fy }
+  #     - { key: rmfo_slave_sensor_wrench, id: [2], label: jaxon Fz }
+  #   left_label: "[N]"
+  #   newline: false
+
+  # force sensor moment (Mx, My, Mz):
+  #   legends:
+  #     - { key: rmfo_master_sensor_wrench, id: [3], label: parallel Mx }
+  #     - { key: rmfo_master_sensor_wrench, id: [4], label: parallel My }
+  #     - { key: rmfo_master_sensor_wrench, id: [5], label: parallel Mz }
+  #     - { key: rmfo_slave_sensor_wrench, id: [3], label: jaxon Mx }
+  #     - { key: rmfo_slave_sensor_wrench, id: [4], label: jaxon My }
+  #     - { key: rmfo_slave_sensor_wrench, id: [5], label: jaxon Mz }
+  #   left_label: "[Nm]"
+  #   newline: true
+
+  parallel frame force comparison (Fx, Fy, Fz):
     legends:
       - { key: rmfo_master_sensor_wrench, id: [0], label: parallel Fx, color_index: 0, line_style: solid }
       - { key: rmfo_master_sensor_wrench, id: [1], label: parallel Fy, color_index: 1, line_style: solid }
       - { key: rmfo_master_sensor_wrench, id: [2], label: parallel Fz, color_index: 2, line_style: solid }
-      - { key: rmfo_slave_sensor_wrench, id: [0], label: jaxon Fx }
-      - { key: rmfo_slave_sensor_wrench, id: [1], label: jaxon Fy }
-      - { key: rmfo_slave_sensor_wrench, id: [2], label: jaxon Fz }
-    left_label: "[N]"
-    newline: false
-
-  force sensor moment (Mx, My, Mz):
-    legends:
-      - { key: rmfo_master_sensor_wrench, id: [3], label: parallel Mx }
-      - { key: rmfo_master_sensor_wrench, id: [4], label: parallel My }
-      - { key: rmfo_master_sensor_wrench, id: [5], label: parallel Mz }
-      - { key: rmfo_slave_sensor_wrench, id: [3], label: jaxon Mx }
-      - { key: rmfo_slave_sensor_wrench, id: [4], label: jaxon My }
-      - { key: rmfo_slave_sensor_wrench, id: [5], label: jaxon Mz }
-    left_label: "[Nm]"
-    newline: true
-
-  parallel frame force comparison (Fx, Fy, Fz):
-    legends:
-      - { key: rmfo_master_sensor_wrench, id: [0], label: parallel Fx }
-      - { key: rmfo_master_sensor_wrench, id: [1], label: parallel Fy }
-      - { key: rmfo_master_sensor_wrench, id: [2], label: parallel Fz }
-      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [0], label: JAXON FF Fx (scaled), color_index: 0, line_style: dot }
-      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [1], label: JAXON FF Fy (scaled), color_index: 1, line_style: dot }
-      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [2], label: JAXON FF Fz (scaled), color_index: 2, line_style: dot }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [0], label: JAXON FF Fx, color_index: 0, line_style: dot }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [1], label: JAXON FF Fy, color_index: 1, line_style: dot }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [2], label: JAXON FF Fz, color_index: 2, line_style: dot }
     left_label: "[N]"
     newline: false
 
@@ -87,9 +87,9 @@ main:
       - { key: rmfo_master_sensor_wrench, id: [3], label: parallel Mx, color_index: 0, line_style: solid }
       - { key: rmfo_master_sensor_wrench, id: [4], label: parallel My, color_index: 1, line_style: solid }
       - { key: rmfo_master_sensor_wrench, id: [5], label: parallel Mz, color_index: 2, line_style: solid }
-      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [3], label: JAXON FF Mx (scaled), color_index: 0, line_style: dot }
-      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [4], label: JAXON FF My (scaled), color_index: 1, line_style: dot }
-      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [5], label: JAXON FF Mz (scaled), color_index: 2, line_style: dot }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [3], label: JAXON FF Mx, color_index: 0, line_style: dot }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [4], label: JAXON FF My, color_index: 1, line_style: dot }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [5], label: JAXON FF Mz, color_index: 2, line_style: dot }
     left_label: "[Nm]"
     newline: true
 
