@@ -164,6 +164,40 @@ main:
       - { key: 80V, id: [28], label: l-ext-p }
     newline: true
 
+  rarm measured motor current (Iq):
+    legends:
+      - { key: motor_iq, id: [13], label: shoulder-p }
+      - { key: motor_iq, id: [14], label: shoulder-r }
+      - { key: motor_iq, id: [15], label: shoulder-y }
+      - { key: motor_iq, id: [16], label: elbow-p }
+      - { key: motor_iq, id: [17], label: wrist-y }
+      - { key: motor_iq, id: [18], label: wrist-p }
+      - { key: motor_iq, id: [19], label: wrist-r }
+      - { key: motor_iq, id: [20], label: ext-p }
+    left_label: "[A]"
+    newline: false
+
+  parallel measured motor current (Iq):
+    legends:
+      - { key: motor_iq, id: [29], label: parallel_1 }
+      - { key: motor_iq, id: [30], label: parallel_2 }
+      - { key: motor_iq, id: [31], label: parallel_3 }
+      - { key: motor_iq, id: [32], label: parallel_4 }
+      - { key: motor_iq, id: [33], label: parallel_5 }
+      - { key: motor_iq, id: [34], label: parallel_6 }
+    left_label: "[A]"
+    newline: false
+
+  rarm motor temperature (outer sensor):
+    legends:
+      - { key: motor_outer_temp, id: [14], label: shoulder-r }
+      - { key: motor_outer_temp, id: [15], label: shoulder-y }
+      - { key: motor_outer_temp, id: [17], label: wrist-y }
+      - { key: motor_outer_temp, id: [18], label: wrist-p }
+      - { key: motor_outer_temp, id: [19], label: wrist-r }
+    left_label: "[°C]"
+    newline: true
+
 
 # additional plots for parallel
 
