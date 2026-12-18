@@ -71,17 +71,25 @@ main:
     left_label: "[Nm]"
     newline: true
 
-  parallel frame force comparison (0=Fx, 1=Fy, 2=Fz):
+  parallel frame force comparison (Fx, Fy, Fz):
     legends:
-      - { key: rmfo_master_sensor_wrench, id: [0-2], label: parallel measured }
-      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [0-2], label: JAXON FF reference (scaled) }
+      - { key: rmfo_master_sensor_wrench, id: [0], label: parallel Fx }
+      - { key: rmfo_master_sensor_wrench, id: [1], label: parallel Fy }
+      - { key: rmfo_master_sensor_wrench, id: [2], label: parallel Fz }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [0], label: JAXON FF Fx (scaled) }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [1], label: JAXON FF Fy (scaled) }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [2], label: JAXON FF Fz (scaled) }
     left_label: "[N]"
-    newline: true
+    newline: false
 
-  parallel frame moment comparison (0=Mx, 1=My, 2=Mz):
+  parallel frame moment comparison (roll, pitch, yaw):
     legends:
-      - { key: rmfo_master_sensor_wrench, id: [3-5], label: parallel measured }
-      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [3-5], label: JAXON FF reference (scaled) }
+      - { key: rmfo_master_sensor_wrench, id: [3], label: parallel Mx }
+      - { key: rmfo_master_sensor_wrench, id: [4], label: parallel My }
+      - { key: rmfo_master_sensor_wrench, id: [5], label: parallel Mz }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [3], label: JAXON FF Mx (scaled) }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [4], label: JAXON FF My (scaled) }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [5], label: JAXON FF Mz (scaled) }
     left_label: "[Nm]"
     newline: true
 
