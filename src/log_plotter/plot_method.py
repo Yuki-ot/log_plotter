@@ -15,14 +15,37 @@ class PlotMethod(object):
     # color_list = pyqtgraph.functions.Colors.keys()
     # default color set on gnuplot 5.0
     color_list = ["9400D3", "009E73", "56B4E9", "E69F00", "F0E442", "0072B2", "E51E10", "0000FF"]
-    linetypes = {
-        "color": color_list * 5,
-        "style": [pyqtgraph.QtCore.Qt.SolidLine] * len(color_list)
-        + [pyqtgraph.QtCore.Qt.DotLine] * len(color_list)
-        + [pyqtgraph.QtCore.Qt.DashLine] * len(color_list)
-        + [pyqtgraph.QtCore.Qt.DashDotLine] * len(color_list)
-        + [pyqtgraph.QtCore.Qt.DashDotDotLine] * len(color_list)
+    line_styles = {
+        "solid": pyqtgraph.QtCore.Qt.SolidLine,
+        "dot": pyqtgraph.QtCore.Qt.DotLine,
+        "dash": pyqtgraph.QtCore.Qt.DashLine,
+        "dash_dot": pyqtgraph.QtCore.Qt.DashDotLine,
+        "dash_dot_dot": pyqtgraph.QtCore.Qt.DashDotDotLine,
     }
+    linetypes = {
+        "color": color_list * len(line_styles),
+        "style": [line_styles["solid"]] * len(color_list)
+        + [line_styles["dot"]] * len(color_list)
+        + [line_styles["dash"]] * len(color_list)
+        + [line_styles["dash_dot"]] * len(color_list)
+        + [line_styles["dash_dot_dot"]] * len(color_list)
+    }
+
+    @classmethod
+    def resolve_pen_index(cls, default_index, color_index=None, line_style=None):
+        palette_size = len(cls.color_list)
+        style_index, default_color = divmod(default_index, palette_size)
+        if color_index is None:
+            color_index = default_color
+        elif type(color_index) is not int or not 0 <= color_index < palette_size:
+            raise ValueError('color_index must be an integer in 0..{}'.format(palette_size - 1))
+        if line_style is not None:
+            try:
+                style = cls.line_styles[line_style]
+            except (KeyError, TypeError):
+                raise ValueError('unknown line_style: {!r}'.format(line_style))
+            style_index = cls.linetypes['style'].index(style) // palette_size
+        return style_index * palette_size + color_index
 
     @staticmethod
     def __plot_urata_servo(plot_item, times, data_dict, logs, log_cols, cur_col, key, i, offset1, offset2=1):

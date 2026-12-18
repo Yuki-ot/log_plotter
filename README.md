@@ -64,6 +64,13 @@ main:
 ```
 は、plot.yamlの中で定義されている`sh_qOut`の0~6番を描画することを意味する。
 
+1本の線を描く凡例では、`color_index`（パレットの0〜7）と `line_style`（`solid`、`dot`、`dash`、`dash_dot`、`dash_dot_dot`）で比較系列の色と線種を指定できる。省略した項目には従来の凡例順で決まる設定を使う。
+
+```yaml
+- { key: RobotHardware0_q, id: [0], label: actual, color_index: 0, line_style: solid }
+- { key: sh_qOut, id: [0], label: reference, color_index: 0, line_style: dot }
+```
+
 #### 例
 ```yaml
   watt:

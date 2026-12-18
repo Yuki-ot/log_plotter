@@ -118,6 +118,12 @@ class LogPlotter(object):
                     log_cols = [d['column'] for d in legend.info['data']]
                     cur_col = j
                     key = legend.info['label']
+                    try:
+                        pen_index = plot_method.PlotMethod.resolve_pen_index(
+                            k, legend.info.get('color_index'), legend.info.get('line_style'))
+                    except ValueError as error:
+                        print('[plotData] Invalid pen for {}: {}'.format(key, error))
+                        continue
                     x_offset = 0
                     if legend.group_info.get('xRange') and legend.group_info.get('xRange').get('zero'):
                         try:
@@ -129,7 +135,7 @@ class LogPlotter(object):
                         times = self.dataListDict[logs[0]][:, 0]
                         getattr(plot_method.PlotMethod, func)(cur_item,
                                                               times + x_offset if x_offset else times,
-                                                              data_dict, logs, log_cols, cur_col, key, k)
+                                                              data_dict, logs, log_cols, cur_col, key, pen_index)
                                                               # data_dict, self.data_manager, logs, log_cols, cur_col, key, k)
                     except TypeError:
                         print('[plotData] TypeError in function: {}, logs: {}, log_cols: {}.'.format(func, logs, log_cols))
