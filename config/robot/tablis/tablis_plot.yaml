@@ -64,6 +64,10 @@ rmfo_slave_sensor_wrench:
   data:
     - { log: rmfo_slave_sensor_wrench, column: [0-5] }
 
+hc_jaxon_reaction_wrench_in_parallel:
+  data:
+    - { log: hc_jaxon_reaction_wrench_in_parallel, column: [0-5] }
+
 bc_q:
   func: plot_rad2deg
   data:

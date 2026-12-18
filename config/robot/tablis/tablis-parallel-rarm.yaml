@@ -71,6 +71,20 @@ main:
     left_label: "[Nm]"
     newline: true
 
+  parallel frame force comparison (0=Fx, 1=Fy, 2=Fz):
+    legends:
+      - { key: rmfo_master_sensor_wrench, id: [0-2], label: parallel measured }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [0-2], label: JAXON FF reference (scaled) }
+    left_label: "[N]"
+    newline: true
+
+  parallel frame moment comparison (0=Mx, 1=My, 2=Mz):
+    legends:
+      - { key: rmfo_master_sensor_wrench, id: [3-5], label: parallel measured }
+      - { key: hc_jaxon_reaction_wrench_in_parallel, id: [3-5], label: JAXON FF reference (scaled) }
+    left_label: "[Nm]"
+    newline: true
+
   rarm q:
     legends:
       - { key: hc_qRef, id: [13],label: hc_shoulder-p }
